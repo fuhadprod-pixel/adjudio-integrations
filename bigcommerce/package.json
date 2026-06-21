@@ -1,0 +1,16 @@
+{
+  "name": "adjudio-bigcommerce",
+  "version": "1.0.0",
+  "description": "Adjudio integration for BigCommerce stores",
+  "main": "adjudio-bigcommerce.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node adjudio-bigcommerce.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "express": "^4.21.0"
+  }
+}

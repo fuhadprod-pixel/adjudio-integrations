@@ -1,0 +1,16 @@
+{
+  "name": "adjudio/module-fraud-detection",
+  "description": "Real-time AI fraud detection for Magento / Adobe Commerce orders, powered by Adjudio.",
+  "type": "magento2-module",
+  "license": "OSL-3.0",
+  "require": {
+    "php": ">=7.4",
+    "magento/framework": "*"
+  },
+  "autoload": {
+    "files": ["registration.php"],
+    "psr-4": {
+      "Adjudio\\FraudDetection\\": ""
+    }
+  }
+}

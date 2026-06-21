@@ -1,0 +1,17 @@
+{
+  "name": "adjudio-wix",
+  "version": "1.0.0",
+  "description": "Adjudio integration for Wix eCommerce stores",
+  "main": "adjudio-wix.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node adjudio-wix.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

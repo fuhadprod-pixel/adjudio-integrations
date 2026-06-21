@@ -1,0 +1,16 @@
+{
+  "name": "adjudio-zapier",
+  "version": "1.0.0",
+  "description": "Adjudio Zapier integration — analyze transactions for fraud risk",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "echo \"no tests\" && exit 0"
+  },
+  "dependencies": {
+    "zapier-platform-core": "^15.5.1"
+  },
+  "private": true
+}

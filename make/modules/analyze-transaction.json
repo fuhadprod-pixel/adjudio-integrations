@@ -1,0 +1,46 @@
+{
+  "name": "analyzeTransaction",
+  "label": "Analyze Transaction",
+  "description": "Score a transaction for fraud risk with Adjudio (approved / review / blocked).",
+  "type": "action",
+  "connection": "adjudio",
+  "communication": {
+    "url": "/v1/analyze",
+    "method": "POST",
+    "body": {
+      "transaction_id": "{{parameters.transaction_id}}",
+      "amount": "{{parameters.amount}}",
+      "currency": "{{parameters.currency}}",
+      "device_id": "{{parameters.device_id}}",
+      "ip": "{{parameters.ip}}",
+      "location": "{{parameters.location}}",
+      "timestamp": "{{parameters.timestamp}}",
+      "customer_email": "{{parameters.customer_email}}",
+      "customer_name": "{{parameters.customer_name}}",
+      "description": "{{parameters.description}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "mappable": [
+    { "name": "transaction_id", "type": "text", "label": "Transaction ID", "required": true },
+    { "name": "amount", "type": "number", "label": "Amount", "required": true },
+    { "name": "currency", "type": "text", "label": "Currency", "required": true, "default": "USD" },
+    { "name": "device_id", "type": "text", "label": "Device ID" },
+    { "name": "ip", "type": "text", "label": "Customer IP" },
+    { "name": "location", "type": "text", "label": "Location", "help": "e.g. \"Lagos, NG\"." },
+    { "name": "timestamp", "type": "date", "label": "Timestamp" },
+    { "name": "customer_email", "type": "email", "label": "Customer Email" },
+    { "name": "customer_name", "type": "text", "label": "Customer Name" },
+    { "name": "description", "type": "text", "label": "Description" }
+  ],
+  "interface": [
+    { "name": "risk_score", "type": "number", "label": "Risk Score" },
+    { "name": "risk_level", "type": "text", "label": "Risk Level" },
+    { "name": "final_status", "type": "text", "label": "Final Status" },
+    { "name": "decision_source", "type": "text", "label": "Decision Source" },
+    { "name": "recommendation", "type": "text", "label": "Recommendation" },
+    { "name": "amount_usd", "type": "number", "label": "Amount (USD)" }
+  ]
+}

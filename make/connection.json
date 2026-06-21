@@ -1,0 +1,29 @@
+{
+  "name": "adjudio",
+  "label": "Adjudio",
+  "type": "apikey",
+  "communication": {
+    "url": "/user",
+    "method": "GET",
+    "headers": {
+      "X-API-KEY": "{{parameters.apiKey}}"
+    },
+    "response": {
+      "error": {
+        "message": "[{{statusCode}}] Invalid Adjudio API key"
+      }
+    },
+    "log": {
+      "sanitize": ["request.headers.X-API-KEY"]
+    }
+  },
+  "parameters": [
+    {
+      "name": "apiKey",
+      "type": "text",
+      "label": "API Key",
+      "required": true,
+      "help": "From your Adjudio dashboard → API Keys. Use a live key (sk_live_…)."
+    }
+  ]
+}

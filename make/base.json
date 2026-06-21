@@ -1,0 +1,13 @@
+{
+  "baseUrl": "https://api.adjudio.com/api",
+  "headers": {
+    "X-API-KEY": "{{connection.apiKey}}",
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  "response": {
+    "error": {
+      "message": "[{{statusCode}}] {{body.message}}"
+    }
+  }
+}
