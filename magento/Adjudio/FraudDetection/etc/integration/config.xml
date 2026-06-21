@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+  Declares the pre-configured Adjudio "Integration" so the merchant only has
+  to click Activate (System > Extensions > Integrations). On Activate, Magento
+  POSTs the consumer credentials to endpoint_url and opens identity_link_url
+  in the admin's browser; Adjudio completes the OAuth handshake, provisions the
+  account, and pushes the webhook config back into this module automatically.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Integration:etc/integration/config.xsd">
+    <integration name="Adjudio Fraud Detection">
+        <email>support@adjudio.com</email>
+        <endpoint_url>https://api.adjudio.com/api/magento/connect/callback</endpoint_url>
+        <identity_link_url>https://api.adjudio.com/api/magento/connect/login</identity_link_url>
+    </integration>
+</config>

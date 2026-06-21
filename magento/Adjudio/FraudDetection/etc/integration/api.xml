@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+  The ACL resources the Adjudio integration requests. Scoped to exactly what
+  the hosted flow needs: read orders, and hold / cancel / comment on the
+  verdict. Adjudio_FraudDetection::config lets Adjudio push the webhook URL +
+  secret into the module via its REST endpoint on connect.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Integration:etc/integration/api.xsd">
+    <integration name="Adjudio Fraud Detection">
+        <resources>
+            <resource name="Magento_Sales::sales" />
+            <resource name="Magento_Sales::sales_operation" />
+            <resource name="Magento_Sales::actions" />
+            <resource name="Magento_Sales::view" />
+            <resource name="Magento_Sales::hold" />
+            <resource name="Magento_Sales::unhold" />
+            <resource name="Magento_Sales::cancel" />
+            <resource name="Magento_Sales::comment" />
+            <resource name="Adjudio_FraudDetection::config" />
+        </resources>
+    </integration>
+</config>

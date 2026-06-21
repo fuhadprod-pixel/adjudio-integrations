@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+  REST endpoint Adjudio calls (with the integration access token) right after
+  the merchant activates, to write the webhook URL + secret into this store —
+  so the merchant never copies them by hand. Guarded by the integration's
+  Adjudio_FraudDetection::config permission.
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/adjudio/config" method="POST">
+        <service class="Adjudio\FraudDetection\Api\ConfigManagementInterface" method="setConfig"/>
+        <resources>
+            <resource ref="Adjudio_FraudDetection::config"/>
+        </resources>
+    </route>
+</routes>
